@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RD Açaí | Sistema de Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h1>💜 RD AÇAÍ</h1>
+        <p>Sistema de gerenciamento de pedidos</p>
+    </div>
+</header>
+
+<nav>
+    <button onclick="mostrarAba('inicio')">Início</button>
+    <button onclick="mostrarAba('novo')">Novo pedido</button>
+    <button onclick="mostrarAba('pedidos')">Pedidos</button>
+    <button onclick="mostrarAba('financeiro')">Financeiro</button>
+</nav>
+
+<main>
+
+    <!-- PAINEL INICIAL -->
+    <section id="inicio" class="aba ativa">
+        <h2>Painel administrativo</h2>
+
+        <div class="resumo">
+            <div class="caixa">
+                <h3>Total de pedidos</h3>
+                <p id="totalPedidos">0</p>
+            </div>
+
+            <div class="caixa">
+                <h3>Faturamento</h3>
+                <p id="totalVendas">R$ 0,00</p>
+            </div>
+
+            <div class="caixa">
+                <h3>Em andamento</h3>
+                <p id="emAndamento">0</p>
+            </div>
+
+            <div class="caixa">
+                <h3>Entregues</h3>
+                <p id="entregues">0</p>
+            </div>
+        </div>
+
+        <h2>Bem-vindo ao RD Açaí!</h2>
+        <p>Gerencie seus pedidos e suas vendas em um só lugar.</p>
+
+        <button class="principal"
+            onclick="mostrarAba('novo')">
+            + FAZER NOVO PEDIDO
+        </button>
+    </section>
+
+    <!-- NOVO PEDIDO -->
+    <section id="novo" class="aba">
+
+        <h2>Cadastro do pedido</h2>
+
+        <label>Nome do cliente</label>
+        <input type="text" id="cliente"
+            placeholder="Digite o nome">
+
+        <label>Telefone</label>
+        <input type="tel" id="telefone"
+            placeholder="Número de contato">
+
+        <h2>Monte seu açaí</h2>
+
+        <label>Tamanho</label>
+        <select id="tamanho">
+            <option value="300">300 ml - R$ 12,00</option>
+            <option value="500">500 ml - R$ 15,00</option>
+        </select>
+
+        <label>Sabor</label>
+        <select id="sabor">
+            <option value="Morango">Morango</option>
+            <option value="Maracujá">Maracujá</option>
+            <option value="Leite Ninho">Leite Ninho</option>
+        </select>
+
+        <label>Adicionais</label>
+        <select id="adicional">
+            <option value="Nenhum">Sem adicional</option>
+            <option value="Completo">Completo (Ninho + Paçoca + MMS)</option>
+        </select>
+
+        <button class="principal"
+            onclick="adicionarCarrinho()">
+            ADICIONAR AO CARRINHO
+        </button>
+
+        <h2>Entrega</h2>
+
+        <label>Tipo de recebimento</label>
+        <select id="tipoEntrega" onchange="atualizarEntrega()">
+            <option value="Entrega">Delivery</option>
+            <option value="Retirada">Retirar no local</option>
+        </select>
+
+        <label>Bairro</label>
+        <select id="bairro" onchange="atualizarEntrega()">
+            <option value="Betinho">Betinho - R$ 2,00</option>
+            <option value="Angelim">Angelim - R$ 3,00</option>
+            <option value="Parque Jacinta">Parque Jacinta - R$ 3,00</option>
+            <option value="Santa Clara">Santa Clara - R$ 3,00</option>
+            <option value="Esplanada">Esplanada - R$ 4,00</option>
+            <option value="Promorar">Promorar - R$ 4,00</option>
+            <option value="Santo Antônio">Santo Antônio - R$ 4,00</option>
+            <option value="Parque Piauí">Parque Piauí - R$ 5,00</option>
+            <option value="Areias">Areias - R$ 5,00</option>
+            <option value="Redenção">Redenção - R$ 5,00</option>
+            <option value="Parque Sul">Parque Sul - R$ 5,00</option>
+        </select>
+
+        <label>Endereço completo</label>
+        <input type="text" id="endereco"
+            placeholder="Rua, número e referência">
+
+        <h2>Pagamento</h2>
+
+        <select id="pagamento">
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão">Cartão</option>
+        </select>
+
+        <h2>Meu carrinho</h2>
+
+        <div id="carrinho"></div>
+
+        <div class="total">
+            <p id="subtotal">Subtotal: R$ 0,00</p>
+            <p id="taxa">Entrega: R$ 2,00</p>
+            <h2 id="valorTotal">Total: R$ 0,00</h2>
+        </div>
+
+        <button class="finalizar"
+            onclick="finalizarPedido()">
+            FINALIZAR PEDIDO
+        </button>
+
+    </section>
+
+    <!-- PEDIDOS -->
+    <section id="pedidos" class="aba">
+        <h2>Gerenciamento de pedidos</h2>
+        <div id="listaPedidos"></div>
+    </section>
+
+    <!-- FINANCEIRO -->
+    <section id="financeiro" class="aba">
+        <h2>Financeiro</h2>
+
+        <div class="caixa">
+            <h3>Faturamento total</h3>
+            <p id="faturamento">R$ 0,00</p>
+        </div>
+
+        <div class="caixa">
+            <h3>Quantidade de pedidos</h3>
+            <p id="quantidadeVendas">0</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>💜 RD AÇAÍ</h3>
+    <p>Sistema de gerenciamento</p>
+    <p>© 2026 RD Açaí</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
